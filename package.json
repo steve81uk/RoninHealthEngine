@@ -1,0 +1,17 @@
+{
+  "name": "ronin-health-engine",
+  "version": "0.1.0",
+  "description": "Health-gamification dashboard engine with clean architecture",
+  "main": "dist/simulator.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/simulator.ts",
+    "start": "ts-node src/simulator.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0"
+  }
+}
