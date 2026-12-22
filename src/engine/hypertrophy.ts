@@ -47,8 +47,8 @@ export class HypertrophyEngine {
 
     const timeDelta = Math.max(0, timestamp - this.lastUpdateTime);
 
-    // Exponential decay: value = value * exp(-timeDelta / halfLife)
-    const decayFactor = Math.exp(-timeDelta / this.MUSCLE_HALF_LIFE);
+    // Exponential decay with a true half-life: the distance from neutral halves every MUSCLE_HALF_LIFE
+    const decayFactor = Math.exp((-Math.LN2 * timeDelta) / this.MUSCLE_HALF_LIFE);
 
     // Apply decay to all attributes, converging toward neutral (50)
     const neutral = 50;

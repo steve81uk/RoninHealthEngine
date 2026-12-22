@@ -52,9 +52,10 @@ export class DriftCalculator {
       ? this.UPWARD_HALF_LIFE
       : this.DOWNWARD_HALF_LIFE;
 
-    // Exponential decay filter using the formula:
-    // filtered = current + (previous - current) * exp(-timeDelta / halfLife)
-    const decayFactor = Math.exp(-timeDelta / halfLife);
+    // Exponential decay filter, written so halfLife really is a half-life (the gap halves each halfLife):
+    // filtered = current + (previous - current) * 2^(-timeDelta / halfLife)
+    // (exp(-t/halfLife) would make it a time constant: the gap would halve after 0.69 * halfLife)
+    const decayFactor = Math.exp((-Math.LN2 * timeDelta) / halfLife);
     const newDriftedScore =
       rawScore + (this.lastDriftedScore - rawScore) * decayFactor;
 

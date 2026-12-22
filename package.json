@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc",
     "dev": "ts-node src/simulator.ts",
-    "start": "ts-node src/simulator.ts"
+    "start": "ts-node src/simulator.ts",
+    "test": "tsc && node dist/test/halflife.test.js"
   },
   "dependencies": {},
   "devDependencies": {
