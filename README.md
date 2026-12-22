@@ -57,7 +57,7 @@ RoninHealthEngine/
 
 **Mathematical Model**:
 ```
-filtered(t) = raw(t) + (previous - raw(t)) * exp(-Δt / halfLife)
+filtered(t) = raw(t) + (previous - raw(t)) * 2^(-Δt / halfLife)
 ```
 
 Where:
@@ -81,7 +81,7 @@ Where:
 
 **Decay Model**:
 ```
-attribute(t) = neutral + (current - neutral) * exp(-Δt / halfLife)
+attribute(t) = neutral + (current - neutral) * 2^(-Δt / halfLife)
 ```
 - Half-life: **14 days** (prevents rapid collapse during data gaps)
 - Neutral point: **50** (baseline state)
